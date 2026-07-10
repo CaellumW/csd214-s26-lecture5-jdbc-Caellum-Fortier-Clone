@@ -11,9 +11,14 @@ import java.util.Scanner;
 import java.util.concurrent.TimeUnit;
 
 public class App {
-    private final IRepository<ProductEntity> repository = new ProductRepository();
+    private final IRepository<ProductEntity> repository; // Clean abstraction [6]
     private final CashTill cashTill = new CashTill();
     private final Scanner input = new Scanner(System.in);
+
+    // CONSTRUCTOR INJECTION: App declares its data dependency [6]
+    public App(IRepository<ProductEntity> repository) {
+        this.repository = repository;
+    }
 
     public void run() {
         populate();

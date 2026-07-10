@@ -34,6 +34,11 @@ public class ProductRepository implements IRepository<ProductEntity> {
         }
     }
 
+    @Override
+    public ProductEntity findById(Long id) {
+        return null;
+    }
+
 //    @Override
 //    public ProductEntity findById(Long id) {
 //        return em.find(ProductEntity.class, id);
@@ -78,6 +83,11 @@ public class ProductRepository implements IRepository<ProductEntity> {
             if (tx.isActive()) tx.rollback();
             throw e;
         }
+    }
+
+    @Override
+    public String getDataSourceType() {
+        return "";
     }
 
 

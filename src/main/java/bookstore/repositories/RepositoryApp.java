@@ -55,7 +55,7 @@ public class RepositoryApp {
                 }
 
                 repo.save(first);
-                System.out.println("Updated: " + repo.findByProductId(first.getId()));
+                System.out.println("Updated: " + repo.findByProductId((first.getId()).toString()));
             }
 
             // 5. Delete
